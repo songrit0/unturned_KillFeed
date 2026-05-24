@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KillFeed plugin metadata (human-readable manifest). -->
+<Plugin name="KillFeed">
+  <Version>1.0.0</Version>
+  <Author>imaximum.tech</Author>
+  <Description>Posts every player death to a Discord webhook (killer, victim, weapon, distance, headshot, cause emoji).</Description>
+  <Target>
+    <Unturned>3.x</Unturned>
+    <RocketMod>4.9.3.18</RocketMod>
+  </Target>
+  <Commands>
+    <Command name="killfeedtest" aliases="kftest" permission="killfeed.test">Send a test message to the webhook</Command>
+  </Commands>
+</Plugin>

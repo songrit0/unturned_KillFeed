@@ -1,0 +1,14 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Rocket runtime files (generated on the server, not source)
+*.configuration.xml
+*.translation.xml
+
+# Keep dist/KillFeed.dll tracked for easy download (do NOT ignore dist/)
