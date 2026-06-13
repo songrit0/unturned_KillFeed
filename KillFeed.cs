@@ -125,9 +125,9 @@ namespace KillFeed
                 if (text.StartsWith("/")) return; // commands are handled by the command feed
 
                 string name = SafeName(player);
-                string desc = "\U0001F4AC **" + Esc(name) + "**: " + Esc(text);
-                // Chat feed: name + message only, no date/time stamp.
-                PostAsync(cfg.ChatWebhookUrl, "Chat", desc, ParseColor(cfg.ChatColor, 0x3498DB), false);
+                string msg = "\U0001F4AC **" + Esc(name) + "**: " + Esc(text);
+                // Chat feed: posted as a plain message (no embed frame), like a normal chat line.
+                PostContentAsync(cfg.ChatWebhookUrl, "Chat", msg);
             }
             catch (Exception ex) { Logger.LogWarning("[KillFeed] chat log failed: " + ex.Message); }
         }
@@ -428,6 +428,22 @@ namespace KillFeed
             return sb.ToString();
         }
 
+        /// <summary>Plain-message payload: a normal Discord chat line with no embed frame.</summary>
+        private static string BuildContentPayload(string username, string avatarUrl, string content)
+        {
+            StringBuilder sb = new StringBuilder(128);
+            sb.Append('{');
+            if (!string.IsNullOrEmpty(username))
+                sb.Append("\"username\":\"").Append(Esc(username)).Append("\",");
+            if (!string.IsNullOrEmpty(avatarUrl))
+                sb.Append("\"avatar_url\":\"").Append(Esc(avatarUrl)).Append("\",");
+            sb.Append("\"content\":\"").Append(Esc(content)).Append("\",");
+            // Suppress link previews / pings from chat content.
+            sb.Append("\"allowed_mentions\":{\"parse\":[]}");
+            sb.Append('}');
+            return sb.ToString();
+        }
+
         /// <summary>Backward-compatible: used by the /killfeedtest command. Posts to the kill feed.</summary>
         public void Post(string description)
         {
@@ -442,6 +458,15 @@ namespace KillFeed
             if (string.IsNullOrEmpty(finalUrl)) return;
             string desc = withTimestamp ? AppendTimestamp(description) : description;
             string json = BuildPayload(username, Configuration.Instance.BotAvatarUrl, desc, color, withTimestamp);
+            SendWebhookAsync(finalUrl, json);
+        }
+
+        /// <summary>Queue a Discord post as a plain message (no embed frame). Empty url -> WebhookUrl.</summary>
+        private void PostContentAsync(string url, string username, string content)
+        {
+            string finalUrl = !string.IsNullOrEmpty(url) ? url : Configuration.Instance.WebhookUrl;
+            if (string.IsNullOrEmpty(finalUrl)) return;
+            string json = BuildContentPayload(username, Configuration.Instance.BotAvatarUrl, content);
             SendWebhookAsync(finalUrl, json);
         }
 
