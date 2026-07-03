@@ -36,6 +36,21 @@ namespace KillFeed
         public bool ShowCauseEmoji;
         public string EmbedColor;        // kill embed color, hex e.g. "E74C3C"
         public string KillWebhookUrl;    // optional dedicated channel
+        // Weapon thumbnail for PvP kill embeds, looked up from MySQL table sv_items (id -> image_url).
+        // e.g. "Server=127.0.0.1;Database=mydb;Uid=user;Pwd=pass;". Empty = no image.
+        public string ItemImageDbConnectionString;
+
+        // --- Kill map levels (each empty = that level off) ---
+        // Level 1 = the plain embed above (KillWebhookUrl). Levels 2/3 attach a map image.
+        public string Kill2WebhookUrl;      // level 2: map + red zone circle (no exact spot)
+        public string Kill3WebhookUrl;      // level 3: map + killer(green)/victim(red) dots + line, /tpkill
+        public string MapImagePath;         // chart image: local path (relative = plugin folder) or http(s) URL;
+                                            // png/jpg native, webp converted via ImageSharp; URLs cached to chart_cache.png
+        public string MapCornerBottomLeft;  // "x,z" world coords of the chart corners
+        public string MapCornerBottomRight;
+        public string MapCornerTopLeft;
+        public string MapCornerTopRight;
+        public int Level2MinCircleRadius;   // meters - zone circle never smaller than this
 
         // --- Server status (open / close) ---
         public bool LogServerStatus;
@@ -81,6 +96,17 @@ namespace KillFeed
             ShowCauseEmoji = true;
             EmbedColor = "E74C3C";       // red
             KillWebhookUrl = "";
+            ItemImageDbConnectionString = "";
+
+            // Kill map levels
+            Kill2WebhookUrl = "";
+            Kill3WebhookUrl = "";
+            MapImagePath = "https://meowpow.shop/assets/map/chart.webp";
+            MapCornerBottomLeft = "-1438.7,-1343.2";
+            MapCornerBottomRight = "2463.3,-1343.3";
+            MapCornerTopLeft = "-1426.9,4095.0";
+            MapCornerTopRight = "2463.4,4095.0";
+            Level2MinCircleRadius = 650;
 
             // Server status
             LogServerStatus = true;

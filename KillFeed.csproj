@@ -48,6 +48,18 @@
       <HintPath>$(RocketDir)\Rocket.Unturned.dll</HintPath>
       <Private>false</Private>
     </Reference>
+
+    <Reference Include="MySql.Data">
+      <HintPath>libs\MySql.Data.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+
+    <Reference Include="SixLabors.ImageSharp">
+      <HintPath>libs\SixLabors.ImageSharp.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+
+    <Reference Include="System.Drawing" />
   </ItemGroup>
 
 </Project>

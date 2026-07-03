@@ -19,6 +19,8 @@ if not exist "%~dp0bin" mkdir "%~dp0bin"
   /reference:"%FW%\System.dll" ^
   /reference:"%FW%\System.Core.dll" ^
   /reference:"%FW%\System.Xml.dll" ^
+  /reference:"%FW%\System.Data.dll" ^
+  /reference:"%FW%\System.Drawing.dll" ^
   /reference:"%UM%\netstandard.dll" ^
   /reference:"%UM%\Assembly-CSharp.dll" ^
   /reference:"%UM%\UnityEngine.dll" ^
@@ -27,12 +29,19 @@ if not exist "%~dp0bin" mkdir "%~dp0bin"
   /reference:"%RD%\Rocket.API.dll" ^
   /reference:"%RD%\Rocket.Core.dll" ^
   /reference:"%RD%\Rocket.Unturned.dll" ^
-  "%~dp0KillFeed.cs" "%~dp0KillFeedConfiguration.cs" "%~dp0CommandKillFeedTest.cs" "%~dp0AssemblyInfo.cs"
+  /reference:"%~dp0libs\MySql.Data.dll" ^
+  /reference:"%~dp0libs\SixLabors.ImageSharp.dll" ^
+  /reference:"%~dp0libs\System.Memory.dll" ^
+  "%~dp0KillFeed.cs" "%~dp0KillFeedConfiguration.cs" "%~dp0MapRender.cs" ^
+  "%~dp0CommandKillFeedTest.cs" "%~dp0CommandTestKillWebhooks.cs" "%~dp0CommandTpKill.cs" "%~dp0AssemblyInfo.cs"
 
 if errorlevel 1 ( echo BUILD FAILED & exit /b 1 )
 
 if not exist "%~dp0dist" mkdir "%~dp0dist"
 copy /Y "%~dp0bin\KillFeed.dll" "%~dp0dist\KillFeed.dll" >nul
+copy /Y "%~dp0libs\MySql.Data.dll" "%~dp0dist\MySql.Data.dll" >nul
+copy /Y "%~dp0libs\SixLabors.ImageSharp.dll" "%~dp0dist\SixLabors.ImageSharp.dll" >nul
+copy /Y "%~dp0libs\System.Text.Encoding.CodePages.dll" "%~dp0dist\System.Text.Encoding.CodePages.dll" >nul
 echo.
 echo Built: dist\KillFeed.dll
 endlocal
